@@ -1,0 +1,48 @@
+MASTER SERVICES AGREEMENT
+
+This Master Services Agreement (the "Agreement") is entered into as of January 15, 2027 (the "Effective Date") by and between Northwind Analytics Ltd., a company incorporated in Delaware ("Provider"), and Contoso Retail Inc., a company incorporated in New York ("Client").
+
+1. SERVICES
+1.1 Provider shall perform the data analytics and reporting services described in each Statement of Work signed by both parties (the "Services").
+1.2 Each Statement of Work shall specify the deliverables, schedule, and fees for the applicable Services.
+
+2. FEES AND PAYMENT
+2.1 Client shall pay Provider the fees set out in the applicable Statement of Work. Provider shall invoice Client monthly, and Client shall pay each invoice within fifteen (15) days of receipt. All fees are non-refundable.
+2.2 Late payments shall accrue interest at the rate of 2% per month, whether or not the maximum rate permitted by law is exceeded.
+2.3 Fees are exclusive of taxes. Client is responsible for all applicable sales, use, and value-added taxes.
+
+3. TERM AND TERMINATION
+3.1 This Agreement begins on the Effective Date and continues for an initial term of three (3) years. Thereafter it automatically renews for successive one (1) year periods unless Client gives written notice of non-renewal at least ninety (90) days before the end of the then-current term.
+3.2 Provider may terminate this Agreement at any time, for any reason, in its sole discretion upon ten (10) days' notice to Client. Client may terminate only for Provider's uncured material breach.
+3.3 Provider may terminate this Agreement immediately upon written notice if Client breaches any provision of this Agreement.
+3.4 Upon expiration or termination, Client shall pay all fees for the remainder of the then-current term.
+
+4. CONFIDENTIALITY
+4.1 Client shall hold Provider's Confidential Information in strict confidence and shall not disclose it to any third party without prior written consent.
+4.2 These obligations shall continue in perpetuity.
+
+5. INTELLECTUAL PROPERTY
+5.1 Client hereby assigns to Provider all right, title, and interest in any data, models, or derivative works created using Client data. Client grants Provider a perpetual, irrevocable, worldwide license to use Client data for any purpose.
+5.2 Provider retains all rights in its tools, methodologies, and know-how.
+
+6. WARRANTIES
+6.1 THE SERVICES AND DELIVERABLES ARE PROVIDED "AS IS" AND PROVIDER DISCLAIMS ALL WARRANTIES, EXPRESS OR IMPLIED, INCLUDING MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.
+
+7. INDEMNIFICATION
+7.1 Client shall defend, indemnify and hold harmless Provider from any and all claims, losses, damages and expenses arising out of or relating to this Agreement or Client's use of the Services.
+
+8. LIMITATION OF LIABILITY
+8.1 In no event shall Provider be liable for any indirect, incidental, special, or consequential damages arising out of this Agreement.
+8.2 Client's liability under this Agreement is unlimited.
+
+9. FORCE MAJEURE
+9.1 Neither party shall be liable for delay or failure to perform caused by events beyond its reasonable control, including natural disasters, war, terrorism, or labor disputes, provided the affected party gives prompt notice.
+
+10. GENERAL
+10.1 Governing Law. This Agreement is governed by the laws of the State of Delaware, without regard to conflict of law principles.
+10.2 Dispute Resolution. Any dispute shall be resolved by binding arbitration in Wilmington, Delaware. Client waives any right to a jury trial and to participate in any class action.
+10.3 Assignment. Provider may assign this Agreement without the consent of Client. Client may not assign this Agreement.
+10.4 Modification. Provider reserves the right to modify this Agreement or any fees at any time in its sole discretion by posting notice on its website.
+
+11. RESTRICTIVE COVENANTS
+11.1 During the term and for three (3) years thereafter, Client shall not, anywhere in the world, engage or contract with any business that competes with Provider.

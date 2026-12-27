@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+models/*.joblib
+!models/clause_clf_en_cuad.joblib
+models/legalbert-clauses/
+store/*.json
+.env

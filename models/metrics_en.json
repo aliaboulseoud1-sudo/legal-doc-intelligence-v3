@@ -1,0 +1,135 @@
+{
+  "n_train": 8921,
+  "n_test": 2254,
+  "k_best": 8000,
+  "C": 0.7,
+  "cv_train_accuracy": 0.8489516048926001,
+  "cv_val_accuracy": 0.8012265341113582,
+  "train_accuracy": 0.8503530994283152,
+  "test_accuracy": 0.8127772848269743,
+  "gap": 0.03757581460134085,
+  "test_macro_f1": 0.7279107262832958,
+  "test_accuracy_by_label_source": {
+    "expert": 0.8812131423757371,
+    "heading": 0.7366447985004686
+  },
+  "test_confidence_thresholds": {
+    "0.3": {
+      "coverage": 0.9316770186335404,
+      "accuracy": 0.8466666666666667
+    },
+    "0.5": {
+      "coverage": 0.7386867790594499,
+      "accuracy": 0.9279279279279279
+    },
+    "0.7": {
+      "coverage": 0.5328305235137534,
+      "accuracy": 0.9608659450457951
+    }
+  },
+  "per_class": {
+    "assignment": {
+      "precision": 0.8713450292397661,
+      "recall": 0.8097826086956522,
+      "f1-score": 0.8394366197183099,
+      "support": 184.0
+    },
+    "confidentiality": {
+      "precision": 0.8307692307692308,
+      "recall": 0.72,
+      "f1-score": 0.7714285714285715,
+      "support": 75.0
+    },
+    "dispute_resolution": {
+      "precision": 0.7272727272727273,
+      "recall": 0.45714285714285713,
+      "f1-score": 0.5614035087719298,
+      "support": 35.0
+    },
+    "force_majeure": {
+      "precision": 1.0,
+      "recall": 0.625,
+      "f1-score": 0.7692307692307693,
+      "support": 24.0
+    },
+    "governing_law": {
+      "precision": 0.9693877551020408,
+      "recall": 0.9405940594059405,
+      "f1-score": 0.9547738693467337,
+      "support": 101.0
+    },
+    "indemnification": {
+      "precision": 0.868421052631579,
+      "recall": 0.6470588235294118,
+      "f1-score": 0.7415730337078652,
+      "support": 51.0
+    },
+    "intellectual_property": {
+      "precision": 0.8296089385474861,
+      "recall": 0.8918918918918919,
+      "f1-score": 0.8596237337192475,
+      "support": 333.0
+    },
+    "limitation_of_liability": {
+      "precision": 0.9027777777777778,
+      "recall": 0.87248322147651,
+      "f1-score": 0.8873720136518771,
+      "support": 149.0
+    },
+    "non_compete": {
+      "precision": 0.8409090909090909,
+      "recall": 0.7655172413793103,
+      "f1-score": 0.8014440433212996,
+      "support": 145.0
+    },
+    "other": {
+      "precision": 0.7625994694960212,
+      "recall": 0.9334415584415584,
+      "f1-score": 0.8394160583941606,
+      "support": 616.0
+    },
+    "payment": {
+      "precision": 0.8027210884353742,
+      "recall": 0.7919463087248322,
+      "f1-score": 0.7972972972972973,
+      "support": 149.0
+    },
+    "renewal": {
+      "precision": 0.84375,
+      "recall": 0.627906976744186,
+      "f1-score": 0.72,
+      "support": 43.0
+    },
+    "scope_of_services": {
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1-score": 0.0,
+      "support": 15.0
+    },
+    "termination": {
+      "precision": 0.7570621468926554,
+      "recall": 0.6666666666666666,
+      "f1-score": 0.708994708994709,
+      "support": 201.0
+    },
+    "warranty": {
+      "precision": 0.7722772277227723,
+      "recall": 0.5864661654135338,
+      "f1-score": 0.6666666666666666,
+      "support": 133.0
+    },
+    "accuracy": 0.8127772848269743,
+    "macro avg": {
+      "precision": 0.7852601023197682,
+      "recall": 0.68905989196749,
+      "f1-score": 0.7279107262832958,
+      "support": 2254.0
+    },
+    "weighted avg": {
+      "precision": 0.8107911144178632,
+      "recall": 0.8127772848269743,
+      "f1-score": 0.8062871516255192,
+      "support": 2254.0
+    }
+  }
+}

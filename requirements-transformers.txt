@@ -1,0 +1,6 @@
+# Optional Deep-Learning / Generative-AI extras (see README "Transformer & LLM backends")
+torch>=2.2
+transformers>=4.40
+sentence-transformers>=2.7
+accelerate>=0.30
+anthropic>=0.40

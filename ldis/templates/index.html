@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Legal Document Intelligence</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#F2F4F7; --panel:#FFFFFF; --ink:#0F1B2D; --ink2:#3B4A5F; --muted:#66748A; --line:#DCE2EA; --line2:#EBEFF4;
+  --lapis:#1F4B8F; --lapis-ink:#FFFFFF; --lapis-soft:#E6EEF9;
+  --teal:#17807A; --teal-soft:#DDF3F0; --gold:#9A6A14; --gold-soft:#FBF0D9;
+  --carmine:#B3261E; --carmine-soft:#FCE5E3; --slate:#4F6D99; --slate-soft:#E7EDF6;
+  --shadow:0 1px 2px rgba(15,27,45,.06),0 8px 24px -12px rgba(15,27,45,.18);
+  --sans:"IBM Plex Sans Arabic","Segoe UI",system-ui,-apple-system,Roboto,Tahoma,sans-serif;
+  --serif:"Source Serif 4","Amiri",Georgia,"Times New Roman",serif;
+}
+:root[data-theme=dark]{
+  --paper:#0A111E; --panel:#111A2B; --ink:#E8EDF5; --ink2:#BCC7D8; --muted:#8C9AB0; --line:#25324A; --line2:#1A2740;
+  --lapis:#7FA8EE; --lapis-ink:#0A111E; --lapis-soft:#15264A;
+  --teal:#4CCFC4; --teal-soft:#0F2E2D; --gold:#E8B454; --gold-soft:#33270F;
+  --carmine:#FF8F85; --carmine-soft:#3B1816; --slate:#8FB0E3; --slate-soft:#1A2740;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme=light]){
+    --paper:#0A111E; --panel:#111A2B; --ink:#E8EDF5; --ink2:#BCC7D8; --muted:#8C9AB0; --line:#25324A; --line2:#1A2740;
+    --lapis:#7FA8EE; --lapis-ink:#0A111E; --lapis-soft:#15264A;
+    --teal:#4CCFC4; --teal-soft:#0F2E2D; --gold:#E8B454; --gold-soft:#33270F;
+    --carmine:#FF8F85; --carmine-soft:#3B1816; --slate:#8FB0E3; --slate-soft:#1A2740;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 28px -14px rgba(0,0,0,.7);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button,select,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--lapis);outline-offset:2px;border-radius:6px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:var(--panel);border-bottom:1px solid var(--line);border-top:3px solid var(--lapis);
+  display:flex;align-items:center;gap:14px;padding:10px 22px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.mark{width:34px;height:34px;border-radius:9px;background:var(--lapis);color:var(--lapis-ink);display:grid;place-items:center}
+.brand h1{margin:0;font-size:17px;font-weight:650;letter-spacing:-.005em;line-height:1.2}
+.brand small{display:block;color:var(--muted);font-size:12px;line-height:1.3}
+.spacer{flex:1}
+#backend{color:var(--muted);font-size:12px;max-width:34ch;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;border-radius:9px;padding:8px 14px;font-weight:550;background:var(--lapis);color:var(--lapis-ink)}
+.btn:hover{filter:brightness(1.07)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--line2);filter:none}
+.btn.icon{padding:8px;border-radius:9px}
+.btn:disabled{opacity:.5;cursor:default}
+
+/* layout */
+.shell{display:grid;grid-template-columns:292px minmax(0,1fr);gap:22px;max-width:1440px;margin:0 auto;padding:22px}
+@media (max-width:920px){.shell{grid-template-columns:1fr;padding:14px}.top{padding:10px 14px}#backend{display:none}}
+.rail{align-self:start;position:sticky;top:84px}
+@media (max-width:920px){.rail{position:static}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}
+.rail .panel{padding:14px}
+.rail h2{margin:2px 4px 10px;font-size:14px;font-weight:650}
+.rail-actions{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.rail-actions .btn{padding:7px 12px;font-size:14px}
+details.paste summary{cursor:pointer;color:var(--muted);font-size:13px;margin:4px 4px 8px}
+details.paste textarea{width:100%;min-height:110px;border:1px solid var(--line);border-radius:9px;background:var(--paper);padding:9px;resize:vertical;margin-bottom:8px}
+.doc{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:10px;cursor:pointer;border:1px solid transparent;margin-bottom:2px}
+.doc:hover{background:var(--line2)}
+.doc.active{background:var(--lapis-soft);border-color:color-mix(in srgb,var(--lapis) 35%,transparent)}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.dot.high{background:var(--carmine)} .dot.medium{background:var(--gold)} .dot.low{background:var(--teal)}
+.doc .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+.tag{font-size:11px;font-weight:600;padding:1px 7px;border-radius:6px;background:var(--line2);color:var(--muted);white-space:nowrap}
+.doc .x{background:none;border:0;color:var(--muted);padding:2px;border-radius:6px;opacity:0}
+.doc:hover .x,.doc:focus-within .x{opacity:1}
+.doc .x:hover{color:var(--carmine)}
+@media (hover:none){.doc .x{opacity:1}}
+
+/* tabs */
+.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:18px;overflow-x:auto}
+.tab{background:none;border:0;padding:10px 16px;color:var(--muted);font-weight:550;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected=true]{color:var(--lapis);border-bottom-color:var(--lapis)}
+
+/* dossier */
+.dossier{display:grid;grid-template-columns:260px minmax(0,1fr);gap:26px;padding:22px;align-items:center}
+@media (max-width:760px){.dossier{grid-template-columns:1fr;justify-items:center;text-align:start}}
+.gauge{width:240px;max-width:100%;text-align:center}
+.gauge svg{width:100%;display:block}
+.g-zone{fill:none;stroke-width:12;stroke-linecap:butt}
+.g-num{font:650 40px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.g-lvl{font:600 13px var(--sans)}
+.needle{transform-origin:100px 100px;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.g-legend{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px;margin-top:2px;padding-inline:6px}
+.dossier h2{margin:0 0 4px;font-size:21px;font-weight:650;line-height:1.3;overflow-wrap:anywhere}
+.dossier .lead{font-family:var(--serif);font-size:16.5px;line-height:1.7;color:var(--ink2);margin:8px 0 14px;max-width:68ch}
+.counts{display:flex;gap:8px;flex-wrap:wrap}
+.count{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:3px 12px 3px 8px;font-size:13px;background:var(--panel)}
+[dir=rtl] .count{padding:3px 8px 3px 12px}
+.count b{font-weight:650;font-variant-numeric:tabular-nums}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px;margin-top:16px}
+@media (max-width:520px){.grid2{grid-template-columns:1fr}}
+.block{padding:18px 20px}
+.block h3{margin:0 0 12px;font-size:15px;font-weight:650}
+dl.facts{margin:0;display:grid;grid-template-columns:minmax(110px,150px) 1fr}
+dl.facts dt,dl.facts dd{padding:8px 0;border-bottom:1px solid var(--line2);margin:0}
+dl.facts dt{color:var(--muted);font-size:13.5px;padding-inline-end:10px}
+dl.facts dt:last-of-type,dl.facts dd:last-of-type{border-bottom:0}
+.hl{margin:0;padding:0;list-style:none;font-family:var(--serif);color:var(--ink2);font-size:15.5px;line-height:1.65}
+.hl li{padding:8px 0;border-bottom:1px solid var(--line2)} .hl li:last-child{border:0}
+.toprisk{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line2);padding:10px 4px;border-radius:0}
+.toprisk:last-child{border-bottom:0}
+.toprisk:hover{background:var(--line2)}
+.toprisk .bar{width:4px;align-self:stretch;border-radius:3px;flex:none}
+.toprisk .t1{font-weight:600;display:block}
+.toprisk .t2{color:var(--muted);font-size:13px}
+.missing{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line2)} .missing:last-child{border:0}
+
+/* badges */
+.badge{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:1px 9px;font-size:12px;font-weight:600;background:var(--line2);color:var(--muted);white-space:nowrap}
+.badge.high{background:var(--carmine-soft);color:var(--carmine)} .badge.medium{background:var(--gold-soft);color:var(--gold)}
+.badge.low{background:var(--slate-soft);color:var(--slate)} .badge.none,.badge.ok{background:var(--teal-soft);color:var(--teal)}
+.badge.ins{background:var(--teal-soft);color:var(--teal)} .badge.del{background:var(--carmine-soft);color:var(--carmine)}
+.notice{background:var(--gold-soft);color:var(--gold);border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+
+/* review */
+.filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:4px 13px;font-size:13px;color:var(--ink2)}
+.chip:hover{border-color:var(--lapis)}
+.chip[aria-pressed=true]{background:var(--lapis);color:var(--lapis-ink);border-color:var(--lapis)}
+.review{display:grid;grid-template-columns:30px minmax(0,1fr);gap:18px;align-items:start}
+@media (max-width:700px){.review{grid-template-columns:1fr}.spine{display:none}}
+.spine{position:sticky;top:96px;height:calc(100vh - 124px);min-height:240px;display:flex;flex-direction:column;gap:3px;padding:3px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.seg{flex:1 1 0;min-height:5px;border:0;padding:0;border-radius:3px;background:var(--line);position:relative;transition:transform .15s}
+.seg.high{background:var(--carmine)} .seg.medium{background:var(--gold)} .seg.low{background:var(--slate)}
+.seg.active{outline:2px solid var(--ink);outline-offset:1px;z-index:1}
+.seg:hover{transform:scaleX(1.25)}
+.sheet{display:grid;grid-template-columns:62px minmax(0,1fr);background:var(--panel);border:1px solid var(--line);border-radius:6px 14px 14px 6px;margin-bottom:14px;overflow:hidden;box-shadow:var(--shadow)}
+[dir=rtl] .sheet{border-radius:14px 6px 6px 14px}
+.sheet.flash{animation:flash 1.4s ease-out}
+@keyframes flash{0%{box-shadow:0 0 0 3px var(--lapis)}100%{box-shadow:var(--shadow)}}
+.sheet .no{border-inline-end:1px solid var(--line2);background:var(--line2);display:flex;justify-content:center;padding-top:16px;position:relative}
+.sheet .no span{font:600 24px var(--serif);color:var(--muted)}
+.sheet .no::before{content:"";position:absolute;inset-block:0;inset-inline-start:0;width:4px;background:transparent}
+.sheet.high .no::before{background:var(--carmine)} .sheet.medium .no::before{background:var(--gold)} .sheet.low .no::before{background:var(--slate)}
+.sheet .body{padding:16px 20px 18px;min-width:0}
+@media (max-width:560px){.sheet{grid-template-columns:1fr}.sheet .no{padding:6px 14px;justify-content:flex-start;border-inline-end:0;border-bottom:1px solid var(--line2)}}
+.sheet h3{margin:0;font-size:16.5px;font-weight:650}
+.sheet .meta{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.doctext{font-family:var(--serif);font-size:16px;line-height:1.85;unicode-bidi:plaintext;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink)}
+.doctext:lang(ar),[dir=rtl] .doctext{font-size:18px;line-height:2}
+mark{background:none;color:inherit;padding:0 1px;border-radius:2px}
+mark.sev-high{background:var(--carmine-soft);box-shadow:inset 0 -2px 0 var(--carmine)}
+mark.sev-medium{background:var(--gold-soft);box-shadow:inset 0 -2px 0 var(--gold)}
+mark.sev-low{background:var(--slate-soft);box-shadow:inset 0 -2px 0 var(--slate)}
+.note{margin-top:14px;border:1px solid var(--line);border-inline-start-width:4px;border-radius:10px;padding:12px 14px;background:var(--paper)}
+.note.high{border-inline-start-color:var(--carmine)} .note.medium{border-inline-start-color:var(--gold)} .note.low{border-inline-start-color:var(--slate)}
+.note-head{display:flex;gap:8px;align-items:center;font-weight:650;margin-bottom:8px;flex-wrap:wrap}
+.note-grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 22px}
+@media (max-width:760px){.note-grid{grid-template-columns:1fr}}
+.note .k{display:block;font-weight:600;font-size:13px;color:var(--muted);margin-bottom:1px}
+.note p{margin:0;font-size:14.5px;color:var(--ink2)}
+.legal{margin-top:10px;display:flex;gap:9px;align-items:flex-start;padding:8px 11px;border-radius:9px;background:var(--gold-soft);color:var(--ink2);font-size:13.5px}
+.legal svg{color:var(--gold);margin-top:2px}
+.how{margin-top:12px;font-size:13px;color:var(--muted)}
+.how summary{cursor:pointer}
+
+/* ask */
+.chat{max-width:860px}
+.thread{display:flex;flex-direction:column;gap:14px;margin-bottom:16px}
+.q{align-self:flex-end;background:var(--lapis);color:var(--lapis-ink);padding:10px 16px;border-radius:16px 16px 4px 16px;max-width:85%;unicode-bidi:plaintext}
+[dir=rtl] .q{border-radius:16px 16px 16px 4px}
+.a{align-self:flex-start;max-width:100%;width:100%;padding:16px 18px}
+.a .txt{font-family:var(--serif);font-size:17px;line-height:1.8;unicode-bidi:plaintext}
+.a .foot{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:12px;color:var(--muted);font-size:12.5px}
+.conf{width:90px;height:6px;border-radius:9px;background:var(--line);overflow:hidden}
+.conf>i{display:block;height:100%;background:var(--teal)}
+.cites{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.cite{display:inline-flex;gap:7px;align-items:center;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:4px 10px;font-size:13px}
+.cite:hover{border-color:var(--lapis);color:var(--lapis)}
+.cite b{font-family:var(--serif);font-size:15px}
+.composer{position:sticky;bottom:14px;display:flex;gap:8px;padding:8px;border-radius:14px;align-items:center}
+.composer input{flex:1;min-width:0;border:0;background:transparent;padding:8px 10px;outline:none;font-size:15.5px}
+.composer select{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 8px;font-size:13px}
+.sugg{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.typing{display:inline-flex;gap:4px} .typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:blink 1s infinite} .typing i:nth-child(2){animation-delay:.15s} .typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,80%,100%{opacity:.25}40%{opacity:1}}
+
+/* compare */
+.pick{display:grid;grid-template-columns:1fr auto 1fr auto;gap:10px;align-items:center;padding:14px}
+@media (max-width:760px){.pick{grid-template-columns:1fr}}
+.pick select{width:100%;border:1px solid var(--line);background:var(--paper);border-radius:9px;padding:9px 10px}
+.vs{color:var(--muted);font-weight:600;text-align:center}
+.plates{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;padding:20px}
+@media (max-width:700px){.plates{grid-template-columns:1fr}}
+.plate{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--paper)}
+.plate .nm{font-weight:600;overflow-wrap:anywhere} .plate .sc{font-size:30px;font-weight:650;font-variant-numeric:tabular-nums;line-height:1.2}
+.delta{text-align:center;font-weight:650;font-size:20px;font-variant-numeric:tabular-nums}
+.delta small{display:block;color:var(--muted);font-weight:500;font-size:12px}
+.delta.up{color:var(--carmine)} .delta.down{color:var(--teal)}
+.cmp-sheet .doctext{font-size:15.5px}
+ins{background:var(--teal-soft);color:var(--teal);text-decoration:none;border-radius:3px;padding:0 2px}
+del{background:var(--carmine-soft);color:var(--carmine);border-radius:3px;padding:0 2px}
+
+/* states */
+.drop{display:grid;place-items:center;text-align:center;gap:6px;padding:56px 24px;border:2px dashed var(--line);border-radius:16px;background:var(--panel);cursor:pointer;color:var(--ink2)}
+.drop:hover{border-color:var(--lapis)}
+.drop h2{margin:6px 0 0;font-size:20px;color:var(--ink)} .drop p{margin:0;color:var(--muted)}
+.drop .big{width:54px;height:54px;border-radius:14px;background:var(--lapis-soft);color:var(--lapis);display:grid;place-items:center}
+.drop .big svg{width:26px;height:26px}
+.veil{position:fixed;inset:0;background:color-mix(in srgb,var(--lapis) 18%,transparent);border:3px dashed var(--lapis);z-index:40;display:none;place-items:center;font-size:22px;font-weight:650;color:var(--lapis);backdrop-filter:blur(2px)}
+.veil.on{display:grid}
+.skel{border-radius:12px;background:linear-gradient(90deg,var(--line2),var(--line),var(--line2));background-size:200% 100%;animation:sh 1.3s linear infinite}
+@keyframes sh{to{background-position:-200% 0}}
+.toast{position:fixed;inset-inline:0;bottom:20px;margin-inline:auto;width:max-content;max-width:92vw;background:var(--ink);color:var(--paper);padding:10px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:50;display:none;gap:10px;align-items:center}
+.toast.on{display:flex} .toast.bad{background:var(--carmine);color:#fff}
+.spin{width:14px;height:14px;border-radius:50%;border:2px solid currentColor;border-top-color:transparent;animation:rot .7s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.muted{color:var(--muted)} .small{font-size:12.5px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">
+    <div class="mark" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" style="width:20px;height:20px"><path d="M12 4v16M7 20h10M5 8h14M5 8l-3 7a3.5 3.5 0 007 0L5 8zm14 0l-3 7a3.5 3.5 0 007 0L19 8z"/></svg></div>
+    <div><h1 data-i="title">Legal Document Intelligence</h1><small><span data-i="disclaimer">automated analysis for decision support - not legal advice</span> <span dir="ltr">v{{ version }}</span></small></div>
+  </div>
+  <span class="spacer"></span>
+  <span id="backend" dir="ltr"></span>
+  <button id="theme-btn" class="btn ghost icon" title="Theme" aria-label="Theme"></button>
+  <button id="lang-btn" class="btn ghost" title="Interface language / لغة الواجهة">عربي</button>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <div class="panel">
+      <h2 data-i="documents">Documents</h2>
+      <div class="rail-actions">
+        <button id="upload-btn" class="btn"><span data-i="upload">Upload…</span></button>
+        <button id="samples-btn" class="btn ghost" data-i="samples">Load samples</button>
+        <input id="file" type="file" accept=".txt,.md,.pdf,.docx,.png,.jpg,.jpeg,.tif,.tiff,.bmp" hidden>
+      </div>
+      <details class="paste"><summary data-i="paste_or">or paste text</summary>
+        <textarea id="paste" data-ph="paste_ph" placeholder="Paste contract text…" dir="auto"></textarea>
+        <button id="paste-btn" class="btn ghost" data-i="paste_btn">Analyze pasted text</button>
+      </details>
+      <div id="docs" role="list"></div>
+    </div>
+  </aside>
+  <main>
+    <div class="tabs" id="tabs" role="tablist"></div>
+    <div id="view"></div>
+  </main>
+</div>
+<div class="veil" id="veil" data-i="drop_here">Drop the contract to analyze it</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+"use strict";
+const $ = (s) => document.querySelector(s);
+function el(tag, props = {}, ...kids) {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === "className") n.className = v; else if (k.startsWith("on")) n[k] = v; else n.setAttribute(k, v === true ? "" : v);
+  }
+  for (const c of kids.flat()) if (c != null && c !== false) n.append(c.nodeType ? c : document.createTextNode(String(c)));
+  return n;
+}
+const NS = "http://www.w3.org/2000/svg";
+const ICONS = {
+  upload: '<path d="M12 16V4m0 0L8 8m4-4l4 4M4 20h16"/>', send: '<path d="M4 12l16-8-6 16-3-7-7-1z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M7 7l1 13h8l1-13"/>',
+  scale: '<path d="M12 4v16M7 20h10M5 8h14M5 8l-3 7a3.5 3.5 0 007 0L5 8zm14 0l-3 7a3.5 3.5 0 007 0L19 8z"/>', warn: '<path d="M12 4l9 16H3zM12 10v4M12 17.5v.01"/>',
+  sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5L19 19M5 19l1.5-1.5M17.5 6.5L19 5"/>',
+  moon: '<path d="M20 14.5A8 8 0 019.5 4 8 8 0 1020 14.5z"/>', file: '<path d="M7 3h7l5 5v13H7zM14 3v5h5"/>', arrow: '<path d="M5 12h14m-5-5l5 5-5 5"/>',
+};
+function icon(name, size) { const s = document.createElementNS(NS, "svg"); s.setAttribute("class", "i"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true"); if (size) { s.style.width = s.style.height = size + "px"; } s.innerHTML = ICONS[name]; return s; }
+
+let savedUi = null, savedTheme = null;
+try { savedUi = localStorage.getItem("ldis-ui"); savedTheme = localStorage.getItem("ldis-theme"); } catch (_) {}
+const state = { docs: [], current: null, analysis: null, tab: "overview", typeFilter: null, riskOnly: false, cache: {}, thread: {}, cmp: null, cmpFilter: "all",
+  theme: savedTheme, ui: savedUi || ((navigator.language || "en").startsWith("ar") ? "ar" : "en"), io: null };
+
+const I18N = {
+  en: { title: "Legal Document Intelligence", disclaimer: "Automated analysis for decision support, not legal advice.", documents: "Documents", upload: "Upload…",
+    samples: "Load samples", paste_or: "or paste text", paste_ph: "Paste contract text…", paste_btn: "Analyze pasted text",
+    drop_title: "Drop a contract here", drop_sub: "or click to browse. Supports .txt, .md, .pdf, .docx and scanned images, in English or Arabic.", drop_samples: "Try the sample contracts", drop_here: "Drop the contract to analyze it",
+    select_doc: "Select or upload a document.", t_overview: "Overview", t_clauses: "Clauses & risks", t_ask: "Ask", t_compare: "Compare", loading: "Loading…", analyzing: "Analyzing…",
+    delete: "Delete", overall_risk: "Overall risk", key_facts: "Key facts", type: "Type", parties: "Parties", effective: "Effective", term: "Term", auto_renews: "Auto-renews", yes: "Yes", no: "No",
+    payment: "Payment", late_interest: "Late interest", governing_law: "Governing law", forum: "Dispute forum", summary: "Summary", method: "Method: ", missing: "Possibly missing provisions",
+    top_risks: "Top risks", highlights: "Highlights", risky_only: "Risky only", why: "Why it matters", consider: "What to consider", legal_basis: "Legal basis. Verify with a licensed lawyer: ",
+    classified: "How this clause was classified", ask_ph: "Ask about this contract, e.g. How can I terminate it?", ask: "Ask", thinking: "Reading the clauses",
+    supporting: "Supporting text", relevance: "relevance", mode: "mode", confidence: "confidence", compare_need: "Add at least two documents of the same language to compare them.",
+    compare_btn: "Compare", comparing: "Comparing…", vs: "vs", notable: "Notable changes", key_diff: "Key terms that differ", by_clause: "Changed clauses",
+    added: "added", removed: "removed", modified: "modified", unchanged: "unchanged", all: "All", warnings: "Warning", risk_change: "risk change", clause: "Clause", risk_map: "Risk map",
+    sev_high: "high", sev_medium: "medium", sev_low: "low", lvl_High: "High", lvl_Medium: "Medium", lvl_Low: "Low", lvl_high: "High", lvl_medium: "Medium", lvl_low: "Low", lvl_none: "None",
+    n_high: "high", n_medium: "medium", n_low: "low", no_risk: "No risky language found in this document.", theme: "Switch theme",
+    sg1: "How can the contract be terminated?", sg2: "What are the payment terms?", sg3: "Is there a non-compete?", sg4: "Which law governs the contract?", sg5: "Can the provider change the fees?" },
+  ar: { title: "نظام تحليل المستندات القانونية", disclaimer: "تحليل آلي لدعم القرار وليس استشارة قانونية.", documents: "المستندات", upload: "رفع ملف…",
+    samples: "تحميل نماذج", paste_or: "أو الصق النص", paste_ph: "الصق نص العقد هنا…", paste_btn: "تحليل النص الملصق",
+    drop_title: "أفلت العقد هنا", drop_sub: "أو اضغط للاختيار. الصيغ المدعومة: ‎.txt ‎.md ‎.pdf ‎.docx والصور الممسوحة، بالعربية أو الإنجليزية.", drop_samples: "جرّب العقود النموذجية", drop_here: "أفلت العقد لتحليله",
+    select_doc: "اختر مستنداً أو ارفع واحداً.", t_overview: "نظرة عامة", t_clauses: "البنود والمخاطر", t_ask: "اسأل", t_compare: "مقارنة", loading: "جارٍ التحميل…", analyzing: "جارٍ التحليل…",
+    delete: "حذف", overall_risk: "درجة المخاطر الإجمالية", key_facts: "أهم البيانات", type: "النوع", parties: "الأطراف", effective: "التاريخ", term: "المدة", auto_renews: "تجديد تلقائي", yes: "نعم", no: "لا",
+    payment: "السداد", late_interest: "فائدة التأخير", governing_law: "القانون الواجب التطبيق", forum: "جهة فض المنازعات", summary: "الملخص", method: "الطريقة: ", missing: "أحكام قد تكون غير موجودة",
+    top_risks: "أهم المخاطر", highlights: "أبرز النقاط", risky_only: "البنود الخطرة فقط", why: "لماذا يهم", consider: "ما يُقترح", legal_basis: "السند القانوني. يُراجع مع محامٍ مرخص: ",
+    classified: "كيف صُنِّف هذا البند", ask_ph: "اسأل عن هذا العقد، مثلاً: كيف يمكن إنهاؤه؟", ask: "اسأل", thinking: "جارٍ قراءة البنود",
+    supporting: "النص الداعم", relevance: "الصلة", mode: "الوضع", confidence: "الثقة", compare_need: "أضف مستندين على الأقل بنفس اللغة للمقارنة.",
+    compare_btn: "قارن", comparing: "جارٍ المقارنة…", vs: "مقابل", notable: "أهم التغييرات", key_diff: "شروط مختلفة", by_clause: "البنود المتغيرة",
+    added: "مضاف", removed: "محذوف", modified: "معدّل", unchanged: "دون تغيير", all: "الكل", warnings: "تنبيه", risk_change: "تغيّر المخاطر", clause: "المادة", risk_map: "خريطة المخاطر",
+    sev_high: "مرتفعة", sev_medium: "متوسطة", sev_low: "منخفضة", lvl_High: "مرتفع", lvl_Medium: "متوسط", lvl_Low: "منخفض", lvl_high: "مرتفع", lvl_medium: "متوسط", lvl_low: "منخفض", lvl_none: "لا يوجد",
+    n_high: "مرتفعة", n_medium: "متوسطة", n_low: "منخفضة", no_risk: "لم يُعثر على صياغة خطرة في هذا المستند.", theme: "تبديل المظهر",
+    sg1: "كيف يمكن إنهاء العقد؟", sg2: "ما هي شروط السداد؟", sg3: "هل يوجد شرط عدم منافسة؟", sg4: "ما القانون الواجب التطبيق؟", sg5: "هل يمكن تعديل الأتعاب؟" },
+};
+const SUGG = { en: ["sg1", "sg2", "sg3", "sg4", "sg5"], ar: ["sg1", "sg2", "sg3", "sg4", "sg5"] };
+const SUGG_TEXT = {
+  en: ["How can the contract be terminated?", "What are the payment terms?", "Is there a non-compete?", "Which law governs the contract?", "Can the provider change the fees?"],
+  ar: ["كيف يمكن إنهاء العقد؟", "ما هي شروط السداد؟", "هل يوجد شرط عدم منافسة؟", "ما القانون الواجب التطبيق؟", "هل يمكن تعديل الأتعاب؟"],
+};
+const CT_AR = { termination: "الفسخ والإنهاء", renewal: "التجديد", confidentiality: "السرية", indemnification: "التعويض", limitation_of_liability: "حدود المسؤولية",
+  governing_law: "القانون الواجب التطبيق", payment: "الأتعاب والسداد", intellectual_property: "الملكية الفكرية", non_compete: "عدم المنافسة", warranty: "الضمان",
+  force_majeure: "القوة القاهرة", dispute_resolution: "فض المنازعات", assignment: "التنازل عن العقد", scope_of_services: "نطاق الخدمات", other: "أخرى" };
+const t = (k, vars = {}) => { let v = (I18N[state.ui] || I18N.en)[k] ?? I18N.en[k] ?? k; for (const [a, b] of Object.entries(vars)) v = v.replace("{" + a + "}", b); return v; };
+const TABS = () => [["overview", t("t_overview")], ["clauses", t("t_clauses")], ["ask", t("t_ask")], ["compare", t("t_compare")]];
+const pretty = (s) => state.ui === "ar" && CT_AR[s] ? CT_AR[s] : s.replace(/_/g, " ");
+const lvl = (s) => t("lvl_" + s);
+const fText = (f, k) => (state.ui === "en" && f[k + "_en"]) ? f[k + "_en"] : f[k];
+const docLevelClass = (l) => (l || "").toLowerCase() === "low" ? "ok" : (l || "").toLowerCase();
+
+function applyTheme() {
+  const root = document.documentElement;
+  if (state.theme) root.setAttribute("data-theme", state.theme); else root.removeAttribute("data-theme");
+  const dark = state.theme ? state.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  const b = $("#theme-btn"); b.replaceChildren(icon(dark ? "sun" : "moon")); b.title = b.ariaLabel = t("theme");
+}
+function applyStatic() {
+  document.documentElement.lang = state.ui; document.documentElement.dir = state.ui === "ar" ? "rtl" : "ltr";
+  document.title = t("title");
+  document.querySelectorAll("[data-i]").forEach(n => { n.textContent = t(n.dataset.i); });
+  document.querySelectorAll("[data-ph]").forEach(n => { n.placeholder = t(n.dataset.ph); });
+  $("#upload-btn").querySelectorAll("svg").forEach(n => n.remove()); $("#upload-btn").prepend(icon("upload"));
+  $("#lang-btn").textContent = state.ui === "ar" ? "English" : "عربي";
+  applyTheme();
+}
+
+async function api(path, opts = {}) {
+  const res = await fetch(path, opts);
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || res.statusText);
+  return data;
+}
+let toastTimer = null;
+function say(text, bad = false) {
+  const m = $("#toast"); clearTimeout(toastTimer);
+  if (!text) { m.className = "toast"; return; }
+  m.className = "toast on" + (bad ? " bad" : "");
+  m.replaceChildren(bad ? icon("warn") : el("span", { className: "spin" }), el("span", { dir: "auto" }, text));
+  if (bad) toastTimer = setTimeout(() => say(""), 7000);
+}
+
+async function refreshDocs() {
+  state.docs = (await api("/api/documents")).documents;
+  drawRail();
+  const missing = state.docs.filter(d => !state.cache[d.doc_id]);
+  if (missing.length) Promise.all(missing.map(async d => { try { const a = await api("/api/documents/" + d.doc_id); state.cache[d.doc_id] = { level: a.risk.level, score: a.risk.score }; } catch (_) {} })).then(drawRail);
+}
+function drawRail() {
+  const box = $("#docs"); box.replaceChildren();
+  for (const d of state.docs) {
+    const c = state.cache[d.doc_id];
+    box.append(el("div", { className: "doc" + (d.doc_id === state.current ? " active" : ""), role: "listitem", tabindex: "0", onclick: () => selectDoc(d.doc_id),
+      onkeydown: (e) => { if (e.key === "Enter") selectDoc(d.doc_id); } },
+      el("span", { className: "dot " + (c ? c.level.toLowerCase() : ""), title: c ? `${c.score} ${lvl(c.level)}` : "" }),
+      el("span", { className: "nm", dir: "auto", title: d.name }, d.name), el("span", { className: "tag" }, (d.language || "en").toUpperCase()),
+      el("button", { className: "x", title: t("delete"), "aria-label": t("delete"), onclick: (e) => { e.stopPropagation(); removeDoc(d.doc_id); } }, icon("trash", 16))));
+  }
+}
+function skeleton() {
+  const v = $("#view"); v.replaceChildren(el("div", { className: "skel", style: "height:210px" }), el("div", { className: "grid2" }, el("div", { className: "skel", style: "height:240px" }), el("div", { className: "skel", style: "height:240px" })));
+}
+async function selectDoc(id) {
+  state.current = id; state.typeFilter = null; state.riskOnly = false; drawRail(); skeleton();
+  try { state.analysis = await api("/api/documents/" + id); state.cache[id] = { level: state.analysis.risk.level, score: state.analysis.risk.score }; say(""); }
+  catch (e) { say(e.message, true); render(); return; }
+  await refreshDocs(); render();
+}
+async function removeDoc(id) {
+  await api("/api/documents/" + id, { method: "DELETE" });
+  delete state.cache[id]; delete state.thread[id]; state.cmp = null;
+  if (state.current === id) { state.current = null; state.analysis = null; }
+  await refreshDocs(); render();
+}
+async function addFile(file) {
+  const fd = new FormData(); fd.append("file", file);
+  say(t("analyzing")); skeleton();
+  try { const a = await api("/api/documents", { method: "POST", body: fd }); state.current = a.doc_id; state.analysis = a; state.tab = "overview"; state.cache[a.doc_id] = { level: a.risk.level, score: a.risk.score }; say(""); }
+  catch (e) { say(e.message, true); render(); return; }
+  await refreshDocs(); render();
+}
+
+function badge(text, cls = "") { return el("span", { className: "badge " + cls }, text); }
+function highlighted(text, findings) {
+  const frag = document.createDocumentFragment(); let pos = 0;
+  for (const f of [...findings].sort((a, b) => a.start - b.start)) {
+    if (f.start < pos) continue;
+    frag.append(text.slice(pos, f.start), el("mark", { className: "sev-" + f.severity }, text.slice(f.start, f.end))); pos = f.end;
+  }
+  frag.append(text.slice(pos)); return frag;
+}
+
+/* risk dial: zones follow the real thresholds (35 and 65) */
+function gauge(score, level) {
+  const P = (v, r = 80) => { const a = Math.PI * (1 - v / 100); return [100 + r * Math.cos(a), 100 - r * Math.sin(a)]; };
+  const arc = (a, b) => { const [x1, y1] = P(a), [x2, y2] = P(b); return `M${x1.toFixed(2)} ${y1.toFixed(2)}A80 80 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}`; };
+  const svg = document.createElementNS(NS, "svg"); svg.setAttribute("viewBox", "0 0 200 112"); svg.setAttribute("role", "img"); svg.setAttribute("aria-label", `${t("overall_risk")}: ${score}`);
+  const zone = (a, b, c) => `<path class="g-zone" d="${arc(a, b)}" stroke="${c}" opacity=".9"/>`;
+  const col = { ok: "var(--teal)", medium: "var(--gold)", high: "var(--carmine)" }[docLevelClass(level)] || "var(--teal)";
+  svg.innerHTML = zone(0.6, 34.4, "var(--teal)") + zone(35.6, 64.4, "var(--gold)") + zone(65.6, 99.4, "var(--carmine)") +
+    `<g class="needle" style="transform:rotate(-90deg)"><path d="M100 100L100 34" stroke="var(--ink)" stroke-width="3" stroke-linecap="round"/><circle cx="100" cy="100" r="7" fill="var(--ink)"/></g>` +
+    `<text class="g-num" x="100" y="94" text-anchor="middle" style="display:none"></text>`;
+  requestAnimationFrame(() => requestAnimationFrame(() => { svg.querySelector(".needle").style.transform = `rotate(${-90 + 1.8 * Math.max(0, Math.min(100, score))}deg)`; }));
+  const wrap = el("div", { className: "gauge" }, svg,
+    el("div", { style: "margin-top:4px" }, el("div", { style: "font:650 38px/1 var(--sans);font-variant-numeric:tabular-nums" }, score), el("div", { className: "g-lvl", style: "color:" + col }, lvl(level))),
+    el("div", { className: "g-legend", dir: "ltr" }, el("span", {}, "0"), el("span", {}, "35"), el("span", {}, "65"), el("span", {}, "100")));
+  return wrap;
+}
+
+function render() {
+  if (state.io) { state.io.disconnect(); state.io = null; }
+  const tabs = $("#tabs"); tabs.replaceChildren();
+  for (const [id, label] of TABS()) tabs.append(el("button", { className: "tab", role: "tab", "aria-selected": String(state.tab === id), onclick: () => { state.tab = id; render(); window.scrollTo({ top: 0 }); } }, label));
+  const view = $("#view"); view.replaceChildren();
+  if (state.tab === "compare") return renderCompare(view);
+  if (!state.analysis) return renderEmpty(view);
+  ({ overview: renderOverview, clauses: renderClauses, ask: renderAsk })[state.tab](view, state.analysis);
+}
+function renderEmpty(view) {
+  view.append(el("div", { className: "drop", tabindex: "0", role: "button", onclick: () => $("#file").click(), onkeydown: (e) => { if (e.key === "Enter") $("#file").click(); } },
+    el("div", { className: "big" }, icon("file")), el("h2", {}, t("drop_title")), el("p", {}, t("drop_sub")),
+    el("button", { className: "btn ghost", style: "margin-top:14px", onclick: (e) => { e.stopPropagation(); loadSamples(); } }, t("drop_samples"))));
+}
+
+function gotoClause(id) {
+  state.tab = "clauses"; state.riskOnly = false; state.typeFilter = null; render();
+  const n = document.querySelector(`[data-id="${CSS.escape(id)}"]`);
+  if (n) { n.scrollIntoView({ behavior: "smooth", block: "center" }); n.classList.add("flash"); setTimeout(() => n.classList.remove("flash"), 1500); }
+}
+
+function renderOverview(view, a) {
+  const r = a.risk, k = a.key_info, lv = r.level.toLowerCase();
+  (a.warnings || []).forEach(w => view.append(el("div", { className: "notice", dir: "auto" }, icon("warn"), el("span", {}, t("warnings") + ": " + w))));
+  const missMsg = (m) => (state.ui === "en" && m.message_en) ? m.message_en : m.message;
+  const cnt = (n, cls, label) => el("span", { className: "count" }, el("span", { className: "dot " + cls }), el("b", {}, n), label);
+  view.append(el("section", { className: "panel dossier" }, gauge(r.score, r.level),
+    el("div", {}, el("h2", { dir: "auto" }, a.name), el("p", { className: "lead", dir: "auto" }, a.summary.overview),
+      el("div", { className: "counts" }, cnt(r.counts.high, "high", t("n_high")), cnt(r.counts.medium, "medium", t("n_medium")), cnt(r.counts.low, "low", t("n_low")),
+        el("span", { className: "tag", style: "align-self:center" }, (a.language || "en").toUpperCase())))));
+  const facts = [[t("type"), k.document_type], [t("parties"), (k.parties || []).map(p => `${p.name} (${p.role})`).join("؛ ")], [t("effective"), k.effective_date], [t("term"), k.term],
+    [t("auto_renews"), k.auto_renewal ? t("yes") : t("no")], [t("payment"), k.payment_terms], [t("late_interest"), k.late_interest], [t("governing_law"), k.governing_law], [t("forum"), k.dispute_forum]].filter(([, v]) => v);
+  const top = a.clauses.filter(c => c.findings.length).sort((x, y) => y.risk_score - x.risk_score).slice(0, 5);
+  const grid = el("div", { className: "grid2" },
+    el("section", { className: "panel block" }, el("h3", {}, t("key_facts")), el("dl", { className: "facts" }, facts.flatMap(([x, v]) => [el("dt", {}, x), el("dd", { dir: "auto" }, v)]))),
+    el("section", { className: "panel block" }, el("h3", {}, t("top_risks")),
+      top.length ? top.map(c => el("button", { className: "toprisk", onclick: () => gotoClause(c.clause.clause_id) },
+        el("span", { className: "bar", style: `background:var(--${c.risk_level === "high" ? "carmine" : c.risk_level === "medium" ? "gold" : "slate"})` }),
+        el("span", {}, el("span", { className: "t1", dir: "auto" }, `${t("clause")} ${c.clause.label}${c.clause.heading ? " · " + c.clause.heading : ""}`), el("span", { className: "t2", dir: "auto" }, c.findings.map(f => fText(f, "name")).join("، ")))))
+        : el("p", { className: "muted" }, t("no_risk"))),
+    el("section", { className: "panel block" }, el("h3", {}, t("highlights")), el("ul", { className: "hl", dir: "auto" }, a.summary.highlights.map(h => el("li", { dir: "auto" }, h))),
+      el("div", { className: "small muted", style: "margin-top:10px", dir: "ltr" }, t("method") + a.summary.method)));
+  if (r.missing_clauses.length) grid.append(el("section", { className: "panel block" }, el("h3", {}, t("missing")),
+    r.missing_clauses.map(m => el("div", { className: "missing" }, badge(t("sev_" + m.severity), m.severity === "medium" ? "medium" : "low"), el("span", { dir: "auto" }, missMsg(m))))));
+  view.append(grid);
+}
+
+function renderClauses(view, a) {
+  const types = [...new Set(a.clauses.map(c => c.clause_type.label))].sort();
+  const chip = (label, on, fn) => el("button", { className: "chip", "aria-pressed": String(on), onclick: fn }, label);
+  view.append(el("div", { className: "filters" }, chip(t("risky_only"), state.riskOnly, () => { state.riskOnly = !state.riskOnly; render(); }),
+    ...types.map(x => chip(pretty(x), state.typeFilter === x, () => { state.typeFilter = state.typeFilter === x ? null : x; render(); }))));
+  const shown = a.clauses.filter(c => !(state.riskOnly && !c.findings.length) && !(state.typeFilter && c.clause_type.label !== state.typeFilter));
+  const spine = el("nav", { className: "spine", "aria-label": t("risk_map") });
+  const list = el("div", {});
+  const segs = new Map();
+  for (const c of shown) {
+    const ct = c.clause_type, id = c.clause.clause_id;
+    const seg = el("button", { className: "seg " + (c.findings.length ? c.risk_level : ""), style: `flex-grow:${Math.max(1, Math.log2(c.clause.text.length + 2))}`, title: `${c.clause.label} ${c.clause.heading || ""}`.trim(), "aria-label": `${t("clause")} ${c.clause.label}`,
+      onclick: () => { const n = document.querySelector(`[data-id="${CSS.escape(id)}"]`); n && n.scrollIntoView({ behavior: "smooth", block: "start" }); } });
+    spine.append(seg); segs.set(id, seg);
+    const sheet = el("article", { className: "sheet " + (c.findings.length ? c.risk_level : ""), "data-id": id },
+      el("div", { className: "no" }, el("span", { dir: "ltr" }, c.clause.label)),
+      el("div", { className: "body" },
+        el("div", { className: "meta" }, el("h3", { dir: "auto" }, c.clause.heading || ""), el("span", { className: "tag" }, pretty(ct.label) + " " + Math.round(ct.confidence * 100) + "%"),
+          c.findings.length ? badge(lvl(c.risk_level), c.risk_level) : null),
+        el("div", { className: "doctext", dir: "auto" }, highlighted(c.clause.text, c.findings))));
+    const body = sheet.querySelector(".body");
+    for (const f of c.findings) body.append(el("div", { className: "note " + f.severity },
+      el("div", { className: "note-head" }, badge(t("sev_" + f.severity), f.severity), el("span", { dir: "auto" }, fText(f, "name"))),
+      el("div", { className: "note-grid" }, el("p", { dir: "auto" }, el("span", { className: "k" }, t("why")), fText(f, "explanation")),
+        el("p", { dir: "auto" }, el("span", { className: "k" }, t("consider")), fText(f, "recommendation"))),
+      f.legal_reference ? el("div", { className: "legal" }, icon("scale"), el("span", { dir: "auto" }, t("legal_basis") + f.legal_reference)) : null));
+    if (ct.top_terms.length) body.append(el("details", { className: "how" }, el("summary", {}, t("classified")),
+      el("div", { dir: "auto", style: "margin-top:6px" }, `${ct.source}: ` + ct.top_terms.map(x => x[0]).join("، "))));
+    list.append(sheet);
+  }
+  view.append(el("div", { className: "review" }, spine, list));
+  if ("IntersectionObserver" in window) {
+    state.io = new IntersectionObserver((es) => { for (const e of es) if (e.isIntersecting) { segs.forEach(s => s.classList.remove("active")); const s = segs.get(e.target.dataset.id); s && s.classList.add("active"); } },
+      { rootMargin: "-25% 0px -65% 0px" });
+    list.querySelectorAll(".sheet").forEach(n => state.io.observe(n));
+  }
+}
+
+function renderAsk(view, a) {
+  const th = state.thread[a.doc_id] = state.thread[a.doc_id] || [];
+  const lang = a.language || "en";
+  const thread = el("div", { className: "thread" });
+  const draw = () => {
+    thread.replaceChildren();
+    for (const x of th) {
+      thread.append(el("div", { className: "q", dir: "auto" }, x.q));
+      if (x.pending) { thread.append(el("div", { className: "panel a" }, el("span", { className: "typing", title: t("thinking") }, el("i"), el("i"), el("i")))); continue; }
+      if (x.err) { thread.append(el("div", { className: "notice" }, icon("warn"), el("span", {}, x.err))); continue; }
+      const r = x.r;
+      thread.append(el("div", { className: "panel a" }, el("div", { className: "txt", dir: "auto" }, r.answer),
+        r.note ? el("div", { className: "notice small", style: "margin-top:10px" }, r.note) : null,
+        r.supporting.length ? el("div", { className: "cites" }, r.supporting.map(h => el("button", { className: "cite", onclick: () => gotoClause(h.clause_id), title: h.heading },
+          el("b", {}, h.label), el("span", { dir: "auto" }, pretty(h.clause_type)), icon("arrow", 14)))) : null,
+        el("div", { className: "foot" }, el("span", { className: "conf", title: Math.round(r.confidence * 100) + "%" }, el("i", { style: `width:${Math.round(r.confidence * 100)}%` })),
+          el("span", {}, `${t("confidence")} ${Math.round(r.confidence * 100)}%`), el("span", {}, `${t("mode")}: ${r.mode}`)),
+        r.supporting.length ? el("details", { className: "how" }, el("summary", {}, t("supporting")),
+          r.supporting.map(h => el("div", { style: "margin-top:10px" }, el("b", {}, `${t("clause")} ${h.label}`), " ", el("span", { className: "muted" }, `${t("relevance")} ${h.score}`), el("div", { className: "doctext", dir: "auto", style: "font-size:15px" }, h.text)))) : null));
+    }
+  };
+  const input = el("input", { type: "text", placeholder: t("ask_ph"), dir: "auto", "aria-label": t("ask") });
+  const mode = el("select", { "aria-label": t("mode") }, el("option", { value: "auto" }, "auto"), el("option", { value: "extractive" }, "extractive"), el("option", { value: "generative" }, "LLM"));
+  const ask = async (q) => {
+    q = (q || input.value).trim(); if (!q) return; input.value = "";
+    const item = { q, pending: true }; th.push(item); draw(); sugg.style.display = "none"; item.el = thread.lastChild; item.el.scrollIntoView({ behavior: "smooth", block: "end" });
+    try { item.r = await api(`/api/documents/${a.doc_id}/ask`, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ question: q, mode: mode.value, top_k: 3 }) }); }
+    catch (e) { item.err = e.message; }
+    item.pending = false; draw(); thread.lastChild.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  };
+  const sugg = el("div", { className: "sugg", style: th.length ? "display:none" : "" }, SUGG_TEXT[lang].map(s => el("button", { className: "chip", dir: "auto", onclick: () => ask(s) }, s)));
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.isComposing) ask(); });
+  draw();
+  view.append(el("div", { className: "chat" }, sugg, thread, el("div", { className: "panel composer" }, input, mode, el("button", { className: "btn", onclick: () => ask(), "aria-label": t("ask") }, icon("send"), t("ask")))));
+}
+
+const KEY_AR = { document_type: "النوع", parties: "الأطراف", effective_date: "التاريخ", term: "المدة", governing_law: "القانون الواجب التطبيق", dispute_forum: "جهة فض المنازعات",
+  payment_terms: "السداد", late_interest: "فائدة التأخير", convenience_notice: "مهلة الإخطار للإنهاء", auto_renewal: "تجديد تلقائي", liability_cap: "سقف المسؤولية", monetary_amounts: "المبالغ" };
+const keyName = (k) => state.ui === "ar" && KEY_AR[k] ? KEY_AR[k] : pretty(k);
+const boolWord = (v) => v === true ? t("yes") : v === false ? t("no") : String(v ?? "-");
+const rn = (r, id) => { const n = (r.rule_names || {})[id]; return n ? (state.ui === "en" ? n.name_en || n.name : n.name) : pretty(id); };
+function diffNodes(segs) { return segs.map(s => s.t === "equal" ? s.text + " " : s.t === "ins" ? [el("ins", {}, s.text), " "] : [el("del", {}, s.text), " "]); }
+function renderCompare(view) {
+  if (state.docs.length < 2) { view.append(el("div", { className: "drop", style: "cursor:default" }, el("h2", {}, t("compare_need")), el("button", { className: "btn ghost", style: "margin-top:12px", onclick: loadSamples }, t("drop_samples")))); return; }
+  const opts = (lang) => state.docs.filter(d => !lang || (d.language || "en") === lang).map(d => el("option", { value: d.doc_id }, `${d.name} [${(d.language || "en").toUpperCase()}]`));
+  const a = el("select", { "aria-label": "A" }, opts()), b = el("select", { "aria-label": "B" });
+  if (state.current) a.value = state.current;
+  const fillB = () => { const la = (state.docs.find(d => d.doc_id === a.value) || {}).language || "en"; b.replaceChildren(...opts(la));
+    const other = [...b.options].findIndex(o => o.value !== a.value); b.selectedIndex = other >= 0 ? other : 0; };
+  a.onchange = fillB; fillB();
+  const out = el("div", { style: "margin-top:16px" });
+  const show = (r) => {
+    const kd = Object.entries(r.key_info_diff), d = r.risk_delta;
+    const pl = (x) => el("div", { className: "plate" }, el("div", { className: "nm", dir: "auto" }, x.name), el("div", { className: "sc" }, x.risk.score), badge(lvl(x.risk.level), docLevelClass(x.risk.level)));
+    const fl = state.cmpFilter;
+    const st = (s, n) => el("button", { className: "chip", "aria-pressed": String(fl === s), onclick: () => { state.cmpFilter = s; show(r); } }, `${s === "all" ? t("all") : t(s)} ${n}`);
+    const changes = r.changes.filter(c => c.status !== "unchanged" && (fl === "all" || c.status === fl));
+    out.replaceChildren(
+      el("section", { className: "panel plates" }, pl(r.doc_a), el("div", { className: "delta " + (d > 0 ? "up" : d < 0 ? "down" : "") }, el("span", { dir: "ltr", style: "display:inline-block" }, (d > 0 ? "+" : "") + d), el("small", {}, t("risk_change"))), pl(r.doc_b)),
+      el("section", { className: "panel block", style: "margin-top:16px" }, el("h3", {}, t("summary")), el("p", { dir: "auto", style: "margin:0;font-family:var(--serif);font-size:16.5px" }, r.summary)),
+      el("div", { className: "grid2" },
+        r.notable_changes.length ? el("section", { className: "panel block" }, el("h3", {}, t("notable")), el("ul", { className: "hl", style: "padding-inline-start:0" }, r.notable_changes.map(n => el("li", { dir: "auto" }, n)))) : null,
+        kd.length ? el("section", { className: "panel block" }, el("h3", {}, t("key_diff")), el("dl", { className: "facts" },
+          kd.flatMap(([k, v]) => [el("dt", {}, keyName(k)), el("dd", { dir: "auto" }, el("del", {}, boolWord(v.a)), " ", el("ins", {}, boolWord(v.b)))]))) : null),
+      el("h3", { style: "margin:22px 0 10px" }, t("by_clause")),
+      el("div", { className: "filters" }, st("all", r.changes.filter(c => c.status !== "unchanged").length), st("modified", r.counts.modified || 0), st("added", r.counts.added || 0), st("removed", r.counts.removed || 0)),
+      changes.map(c => { const ref = c.b || c.a; return el("article", { className: "sheet cmp-sheet" }, el("div", { className: "no" }, el("span", {}, ref.label)),
+        el("div", { className: "body" }, el("div", { className: "meta" }, badge(t(c.status), c.status === "added" ? "ins" : c.status === "removed" ? "del" : ""), el("h3", { dir: "auto" }, ref.heading || ""),
+          c.new_risks.map(x => badge("+ " + rn(r, x), "high")), c.resolved_risks.map(x => badge("− " + rn(r, x), "ok"))),
+          c.status === "modified" ? el("div", { className: "doctext", dir: "auto" }, diffNodes(c.segments)) : el("div", { className: "doctext muted", dir: "auto" }, ref.text))); }));
+  };
+  const go = async () => {
+    out.replaceChildren(el("div", { className: "skel", style: "height:120px" }));
+    try { state.cmp = await api("/api/compare", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ doc_a: a.value, doc_b: b.value }) }); state.cmpFilter = "all"; show(state.cmp); }
+    catch (e) { out.replaceChildren(el("div", { className: "notice" }, icon("warn"), el("span", {}, e.message))); }
+  };
+  view.append(el("section", { className: "panel pick" }, a, el("span", { className: "vs" }, t("vs")), b, el("button", { className: "btn", onclick: go }, t("compare_btn"))), out);
+  if (state.cmp && [state.cmp.doc_a.doc_id, state.cmp.doc_b.doc_id].every(i => state.docs.some(d => d.doc_id === i))) { a.value = state.cmp.doc_a.doc_id; fillB(); b.value = state.cmp.doc_b.doc_id; show(state.cmp); }
+}
+
+async function loadSamples() {
+  say(t("loading"));
+  try { const r = await api("/api/samples", { method: "POST" }); await refreshDocs(); state.tab = "overview"; if (r.loaded[0]) await selectDoc(r.loaded[0]); say(""); } catch (e) { say(e.message, true); }
+}
+$("#upload-btn").onclick = () => $("#file").click();
+$("#file").onchange = (e) => { if (e.target.files[0]) addFile(e.target.files[0]); e.target.value = ""; };
+$("#samples-btn").onclick = loadSamples;
+$("#paste-btn").onclick = async () => {
+  const text = $("#paste").value; if (!text.trim()) return;
+  say(t("analyzing")); skeleton();
+  try { const a = await api("/api/documents", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: "pasted-text.txt", text }) });
+    state.current = a.doc_id; state.analysis = a; state.tab = "overview"; state.cache[a.doc_id] = { level: a.risk.level, score: a.risk.score }; say(""); await refreshDocs(); render(); } catch (e) { say(e.message, true); render(); }
+};
+$("#lang-btn").onclick = async () => {
+  state.ui = state.ui === "ar" ? "en" : "ar"; try { localStorage.setItem("ldis-ui", state.ui); } catch (_) {}
+  applyStatic(); drawRail(); render();
+};
+$("#theme-btn").onclick = () => {
+  const dark = state.theme ? state.theme === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  state.theme = dark ? "light" : "dark"; try { localStorage.setItem("ldis-theme", state.theme); } catch (_) {}
+  applyTheme(); render();
+};
+// drag and drop anywhere on the page
+let dragDepth = 0;
+addEventListener("dragenter", (e) => { if ([...(e.dataTransfer?.types || [])].includes("Files")) { dragDepth++; $("#veil").classList.add("on"); } });
+addEventListener("dragleave", () => { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) $("#veil").classList.remove("on"); });
+addEventListener("dragover", (e) => e.preventDefault());
+addEventListener("drop", (e) => { e.preventDefault(); dragDepth = 0; $("#veil").classList.remove("on"); const f = e.dataTransfer?.files?.[0]; if (f) addFile(f); });
+
+(async () => {
+  applyStatic();
+  try { const h = await api("/api/health"); $("#backend").textContent = `${h.backend.classifier} · ${h.backend.qa}`; $("#backend").title = JSON.stringify(h.backend); } catch (_) {}
+  await refreshDocs(); render();
+})();
+</script>
+</body>
+</html>

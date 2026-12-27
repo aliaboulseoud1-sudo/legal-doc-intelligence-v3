@@ -1,0 +1,106 @@
+text,label
+Either party may terminate this Agreement upon thirty (30) days written notice to the other party.,termination
+This Agreement may be terminated by a party if the other party commits a material breach that remains uncured fifteen days after notice.,termination
+The Company may terminate the Services immediately if the Customer becomes insolvent or files for bankruptcy.,termination
+Upon termination of this Agreement all licenses granted hereunder shall end and each party shall return the other party's property.,termination
+Termination for convenience requires ninety (90) days prior written notice.,termination
+Either party may end this contract at any time by giving written notice and fees accrued up to the termination date remain payable.,termination
+Sections that by their nature should survive termination shall remain in effect after expiration or termination of this Agreement.,termination
+The Receiving Party shall keep all Confidential Information secret and shall not disclose it to any third party.,confidentiality
+Confidential Information does not include information that is publicly known or independently developed without use of the disclosing party's materials.,confidentiality
+Each party shall protect the other's proprietary information using at least the same degree of care it uses for its own confidential data.,confidentiality
+The receiving party may disclose Confidential Information if required by law or court order after giving prompt notice to the disclosing party.,confidentiality
+Upon request the recipient shall return or destroy all confidential materials and certify destruction in writing.,confidentiality
+The obligations of non-disclosure shall continue for five years after the end of the term.,confidentiality
+Neither party will use trade secrets or confidential business information of the other for any purpose other than performing this Agreement.,confidentiality
+The Supplier shall defend indemnify and hold harmless the Customer from any claims damages and expenses arising from the Supplier's negligence.,indemnification
+Each party agrees to indemnify the other against third-party claims for bodily injury or property damage caused by its acts.,indemnification
+The indemnifying party must be promptly notified of any claim and shall control the defense and settlement of the claim.,indemnification
+Licensee shall indemnify Licensor against all losses liabilities and legal fees resulting from Licensee's breach of this Agreement.,indemnification
+Vendor will hold Client harmless from claims that the software infringes a third party's intellectual property rights.,indemnification
+The Customer shall indemnify and defend the Company against claims arising out of the Customer's content or misuse of the platform.,indemnification
+Indemnification obligations include reasonable attorneys' fees and costs incurred in defending a covered claim.,indemnification
+In no event shall either party be liable for any indirect special incidental or consequential damages.,limitation_of_liability
+The total liability of the Supplier under this Agreement shall not exceed the amounts paid by the Customer in the preceding six months.,limitation_of_liability
+Neither party's aggregate liability shall exceed one hundred thousand dollars ($100000).,limitation_of_liability
+Nothing in this Agreement limits liability for fraud gross negligence or willful misconduct.,limitation_of_liability
+The Company shall not be liable for loss of profits loss of revenue or loss of data even if advised of the possibility of such damages.,limitation_of_liability
+The limitations of liability set out in this section apply regardless of the form of action whether in contract tort or otherwise.,limitation_of_liability
+Provider's maximum cumulative liability for all claims shall be limited to the fees paid for the services giving rise to the claim.,limitation_of_liability
+This Agreement shall be governed by and construed in accordance with the laws of the State of California.,governing_law
+The laws of England and Wales shall govern this contract without regard to its conflict of laws rules.,governing_law
+This Agreement is subject to the laws of the Federal Republic of Germany.,governing_law
+This contract shall be interpreted under the laws of the State of Texas excluding its choice-of-law principles.,governing_law
+The validity and interpretation of this Agreement are governed by Egyptian law.,governing_law
+This Agreement will be governed by the laws of the Province of Ontario and the federal laws of Canada applicable therein.,governing_law
+The parties agree that Delaware law applies to all matters arising under this Agreement.,governing_law
+The Customer shall pay all invoices within forty-five (45) days of the invoice date.,payment
+Fees are payable in U.S. dollars by bank transfer to the account designated by the Supplier.,payment
+Overdue amounts shall bear interest at 1.5% per month until paid in full.,payment
+Client shall pay a monthly subscription fee of $2500 in advance on the first day of each month.,payment
+All fees are non-refundable and exclusive of applicable taxes which the Customer shall pay.,payment
+Supplier will invoice Client upon completion of each milestone and payment is due net thirty days.,payment
+The Buyer shall reimburse reasonable pre-approved travel expenses incurred in performing the services.,payment
+All intellectual property rights in the deliverables shall vest in the Client upon full payment.,intellectual_property
+The Contractor hereby assigns to the Company all right title and interest in any work product created under this Agreement.,intellectual_property
+Licensor grants Licensee a non-exclusive non-transferable license to use the software for internal business purposes.,intellectual_property
+Each party retains ownership of its pre-existing intellectual property including patents copyrights and trade secrets.,intellectual_property
+Licensee shall not copy modify reverse engineer or create derivative works of the licensed software.,intellectual_property
+Trademarks and logos of each party remain the exclusive property of that party and may not be used without written permission.,intellectual_property
+The Provider retains all rights in its proprietary tools templates and know-how.,intellectual_property
+During the term and for two years thereafter the Employee shall not engage in any business that competes with the Company.,non_compete
+The Contractor agrees not to solicit the Company's customers or employees for twelve months after termination.,non_compete
+Supplier shall not provide similar services to any direct competitor of the Customer within the territory during the term.,non_compete
+The Executive shall not directly or indirectly own or work for a competing business within a fifty-mile radius for one year.,non_compete
+Neither party shall hire the other's employees during the term and for one year afterward without consent.,non_compete
+The Distributor shall purchase products only from the Manufacturer and shall not sell competing products.,non_compete
+The restrictive covenants in this section are reasonable in scope and duration and are necessary to protect legitimate business interests.,non_compete
+This Agreement shall automatically renew for successive one-year terms unless either party gives notice of non-renewal.,renewal
+The subscription renews automatically at the end of each term at the then-current rates unless cancelled thirty days in advance.,renewal
+Unless terminated the contract will be extended for additional periods of twelve months each.,renewal
+Either party may prevent renewal by giving written notice at least sixty (60) days before the end of the current term.,renewal
+The initial term is three years after which the Agreement continues on a month-to-month basis.,renewal
+Renewal terms shall be on the same conditions except that fees may be increased upon renewal.,renewal
+The parties may renew this Agreement for additional terms by mutual written agreement.,renewal
+The Provider warrants that the services will be performed in a professional and workmanlike manner.,warranty
+THE SOFTWARE IS PROVIDED AS IS WITHOUT WARRANTY OF ANY KIND EXPRESS OR IMPLIED INCLUDING MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE.,warranty
+Seller warrants that the goods will be free from defects in materials and workmanship for twelve months from delivery.,warranty
+Each party represents and warrants that it has full power and authority to enter into this Agreement.,warranty
+The Company disclaims all other warranties whether express implied statutory or otherwise.,warranty
+Vendor warrants that the deliverables will conform to the specifications and will not infringe third-party rights.,warranty
+If the goods fail to meet the warranty the Seller's sole obligation is to repair or replace the defective goods.,warranty
+Neither party shall be liable for delays caused by events beyond its reasonable control such as acts of God war or pandemic.,force_majeure
+If performance is prevented by fire flood earthquake or government action the affected party is excused for the duration of the event.,force_majeure
+The party claiming force majeure must notify the other party promptly and use reasonable efforts to resume performance.,force_majeure
+If a force majeure event continues for more than sixty days either party may terminate this Agreement without liability.,force_majeure
+Failure to perform due to strikes riots embargoes or utility outages shall not constitute a breach of this Agreement.,force_majeure
+Events of force majeure do not excuse payment obligations that accrued before the event.,force_majeure
+Neither party is responsible for non-performance resulting from natural disasters terrorism or internet and power failures outside its control.,force_majeure
+Any dispute arising out of this Agreement shall be finally resolved by binding arbitration under the rules of the International Chamber of Commerce.,dispute_resolution
+The parties shall attempt to settle disputes through good-faith negotiation before commencing any legal proceedings.,dispute_resolution
+The courts of London shall have exclusive jurisdiction over any dispute arising from this contract.,dispute_resolution
+Disputes shall first be submitted to mediation and if unresolved within forty-five days to arbitration seated in Singapore.,dispute_resolution
+Each party waives its right to a jury trial and to participate in any class action relating to this Agreement.,dispute_resolution
+The prevailing party in any legal action shall be entitled to recover its reasonable attorneys' fees and costs.,dispute_resolution
+Either party may seek injunctive relief from a court of competent jurisdiction to protect its confidential information or intellectual property.,dispute_resolution
+Neither party may assign or transfer this Agreement without the prior written consent of the other party.,assignment
+The Company may assign this Agreement to an affiliate or in connection with a merger or sale of substantially all of its assets.,assignment
+Any attempted assignment in violation of this section shall be null and void.,assignment
+This Agreement binds and benefits the parties and their respective successors and permitted assigns.,assignment
+The Contractor shall not subcontract any of its obligations without the Client's prior written approval.,assignment
+Customer may not delegate its duties under this contract to any third party.,assignment
+Rights and obligations under this Agreement are personal and may not be transferred by operation of law or otherwise.,assignment
+This Agreement constitutes the entire agreement between the parties and supersedes all prior discussions and understandings.,other
+Any notice under this Agreement shall be in writing and delivered by hand courier or registered mail to the address set out above.,other
+If any provision of this Agreement is held invalid the remaining provisions shall continue in full force and effect.,other
+No waiver of any breach shall be deemed a waiver of any subsequent breach.,other
+This Agreement may be executed in counterparts each of which shall be deemed an original.,other
+Affiliate means any entity that controls is controlled by or is under common control with a party.,other
+Amendments to this Agreement must be in writing and signed by authorized representatives of both parties.,other
+Provider shall perform the services described in each Statement of Work in a professional and workmanlike manner.,scope_of_services
+The Consultant will provide the deliverables and services set out in Schedule A during the term of this Agreement.,scope_of_services
+Each Statement of Work shall specify the deliverables milestones schedule and fees for the applicable services.,scope_of_services
+The Supplier shall deliver the goods in accordance with the specifications and delivery dates agreed by the parties.,scope_of_services
+Client may request changes to the scope of work and any change that affects the fees or timeline requires a written change order.,scope_of_services
+Provider shall staff the project with suitably qualified personnel and may use subcontractors approved by Client.,scope_of_services
+The Customer shall provide timely access to information systems and personnel reasonably required for the services.,scope_of_services
